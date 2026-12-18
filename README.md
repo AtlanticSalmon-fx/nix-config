@@ -35,7 +35,7 @@ bootstrap.sh              新 Mac 一键安装
    ./bootstrap.sh
    ```
    它会按需装好 Xcode 命令行工具、Nix、Homebrew，然后应用配置。
-5. 推到一个**私有** GitHub 仓库，以后所有 Mac 都从这里拉。
+5. 推到 GitHub 仓库（公开也可以，前提是里面不放任何密钥），以后所有 Mac 都从这里拉。
 
 > 如果 `~/.zshrc` 之类的文件已存在，home-manager 会把旧文件改名为 `*.before-nix` 备份，不会直接覆盖。
 

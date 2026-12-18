@@ -44,8 +44,8 @@
     enable = true;
     # 改成你自己的
     settings = {
-      user.name = "Your Name";
-      user.email = "you@example.com";
+      user.name = "AtlanticSalmon";
+      user.email = "184856902+AtlanticSalmon-fx@users.noreply.github.com";
       init.defaultBranch = "main";
       pull.rebase = true;
     };

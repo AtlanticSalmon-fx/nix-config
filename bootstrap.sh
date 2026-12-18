@@ -27,7 +27,7 @@ if ! command -v nix >/dev/null 2>&1; then
     . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
   else
     echo "==> 安装 Nix（官方安装器，多用户模式）"
-    sh <(curl --proto '=https' --tlsv1.2 -L https://nixos.org/nix/install)
+    sh <(curl --proto '=https' --tlsv1.2 -L https://nixos.org/nix/install) --daemon --yes
     # shellcheck disable=SC1091
     . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
   fi
@@ -36,7 +36,7 @@ fi
 # 3. Homebrew（只用来装图形界面 App，由 nix-darwin 声明式管理）
 if ! command -v brew >/dev/null 2>&1 && [ ! -x /opt/homebrew/bin/brew ] && [ ! -x /usr/local/bin/brew ]; then
   echo "==> 安装 Homebrew"
-  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+  NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 fi
 
 # 4. 本机是否已登记在 hosts/default.nix
